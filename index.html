@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디지털 리더십 · 학습 과정</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#111827; --sub:#4b5563; --mute:#9ca3af; --line:#e5e7eb;
+  --accent:#0f766e; --accent-soft:#ccfbf1; --warn:#b45309; --warn-soft:#fef3c7; --ai:#7c3aed; --ai-soft:#ede9fe;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:15px;line-height:1.6}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:10;background:#0b1f1d;color:#fff}
+.top-inner{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.2px}
+.brand small{display:block;font-weight:400;font-size:12px;color:#99f6e4;letter-spacing:0}
+nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.tabs a{color:#d1fae5;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:14px;position:relative}
+nav.tabs a.on,nav.tabs a:hover{background:#134e4a;color:#fff}
+.dot{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f43f5e;color:#fff;font-size:11px;line-height:18px;text-align:center;margin-left:4px}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.4px}
+h2{font-size:18px;margin:0 0 12px;letter-spacing:-.2px}
+h3{font-size:15px;margin:0 0 8px}
+.muted{color:var(--sub)} .small{font-size:13px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.stat .v{font-size:28px;font-weight:800;letter-spacing:-.5px}
+.stat .l{font-size:13px;color:var(--sub)}
+.bar{height:8px;background:#eef0f3;border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:999px;background:#f3f4f6;color:var(--sub);white-space:nowrap}
+.badge.ai{background:var(--ai-soft);color:var(--ai)}
+.badge.lv{background:var(--accent-soft);color:var(--accent)}
+.badge.apply{background:#e0f2fe;color:#0369a1}
+.badge.cap{background:#fef9c3;color:#854d0e}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.high{background:#fee2e2;color:#b91c1c}
+ul.tasks{list-style:none;margin:0;padding:0}
+ul.tasks li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f1f2f4;align-items:flex-start}
+ul.tasks li:last-child{border-bottom:0}
+ul.tasks input{margin-top:4px;width:17px;height:17px;accent-color:var(--accent);flex:none;cursor:pointer}
+ul.tasks label{flex:1;cursor:pointer}
+ul.tasks .h{font-size:12px;color:var(--mute);white-space:nowrap}
+ul.tasks .tip{display:block;font-size:12.5px;color:var(--sub)}
+ul.tasks li.done label{color:var(--mute);text-decoration:line-through}
+.concepts{margin:0;padding-left:18px} .concepts li{margin:3px 0}
+pre.prompt{white-space:pre-wrap;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;font-family:Pretendard,monospace;font-size:13.5px;margin:8px 0 0}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#cbd5e1;background:#f8fafc}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#115e59}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+textarea,input[type=date],input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.phase-head{display:flex;align-items:center;gap:10px;margin:26px 0 10px}
+.phase-head .sw{width:10px;height:28px;border-radius:3px}
+table.sched{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table.sched td{padding:10px 12px;border-bottom:1px solid #f1f2f4;vertical-align:middle;font-size:14px}
+table.sched tr:last-child td{border-bottom:0}
+table.sched tr.week{cursor:pointer} table.sched tr.week:hover{background:#f8fafc}
+table.sched tr.now{background:#f0fdfa}
+table.sched tr.break td{background:repeating-linear-gradient(45deg,#fafafa,#fafafa 8px,#f3f4f6 8px,#f3f4f6 16px);color:var(--sub);font-size:13px}
+td.n{width:56px;font-weight:700;color:var(--sub)} td.d{width:120px;color:var(--sub);font-size:13px} td.p{width:120px}
+.callout{border-radius:10px;padding:12px 14px;font-size:14px}
+.callout.warn{background:var(--warn-soft);color:#78350f}
+.callout.ai{background:var(--ai-soft);color:#4c1d95}
+.callout.ok{background:var(--accent-soft);color:#134e4a}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:820px){.levels{grid-template-columns:1fr 1fr}}
+.lvl{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:#fff}
+.lvl.on{border-color:var(--accent);background:#f0fdfa}
+.lvl b{display:block;font-size:14px}
+.loop{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.loop li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.loop li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px}
+.upd{border-left:4px solid var(--ai)}
+.upd.read{opacity:.75}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.section{margin-top:20px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:14px}
+.kv dt{color:var(--sub)} .kv dd{margin:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand" id="brand"></div>
+  <nav class="tabs" id="tabs">
+    <a href="#/home" data-t="home">이번 주</a>
+    <a href="#/schedule" data-t="schedule">전체 일정</a>
+    <a href="#/updates" data-t="updates">AI 업데이트<span id="updDot"></span></a>
+    <a href="#/tools" data-t="tools">학습 도구</a>
+    <a href="#/settings" data-t="settings">설정·백업</a>
+  </nav>
+</div></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script src="curriculum.js"></script>
+<script src="updates.js"></script>
+<script>
+(function(){
+const C = window.CURRICULUM, U = window.AI_UPDATES || [];
+const KEY = 'digital-leadership-progress-v1';
+const DEFAULT_SETTINGS = { start: nextMonday(new Date()), breaks: ['2027-02-08'] }; // 뗏(Tết) 2027 주간
+let S = load();
+
+/* ---------- storage ---------- */
+function load(){
+  try{ const raw = localStorage.getItem(KEY); if(raw){ const s = JSON.parse(raw); return normalize(s);} }catch(e){}
+  return normalize({});
+}
+function normalize(s){
+  s.done = s.done||{}; s.notes = s.notes||{}; s.seen = s.seen||{};
+  s.settings = Object.assign({}, DEFAULT_SETTINGS, s.settings||{});
+  return s;
+}
+function save(){ S.updatedAt = new Date().toISOString(); try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+// 저장소에 progress.json이 있고 이 브라우저에 기록이 없으면 불러옴 (기기 간 이어서 하기)
+async function tryRepoProgress(){
+  let has = false; try{ has = !!localStorage.getItem(KEY); }catch(e){}
+  if(has || location.protocol==='file:') return;
+  try{ const r = await fetch('progress.json', {cache:'no-store'}); if(r.ok){ S = normalize(await r.json()); save(); route(); toast('저장소의 progress.json을 불러왔습니다'); } }catch(e){}
+}
+
+/* ---------- dates ---------- */
+function pad(n){return String(n).padStart(2,'0')}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parse(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function nextMonday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const k=(8-x.getDay())%7;return iso(addDays(x,k===0?0:k))}
+function toMonday(s){const d=parse(s);const k=(d.getDay()+6)%7;return iso(addDays(d,-k))}
+function fmt(d){return (d.getMonth()+1)+'/'+d.getDate()}
+function schedule(){
+  // 휴식 주를 건너뛰며 각 주차의 시작일 계산
+  const breaks = new Set(S.settings.breaks.map(toMonday));
+  const out = []; const rows = []; let d = parse(toMonday(S.settings.start));
+  for(const w of C.weeks){
+    while(breaks.has(iso(d))){ rows.push({type:'break', start:new Date(d)}); d = addDays(d,7); }
+    out[w.n] = new Date(d); rows.push({type:'week', w, start:new Date(d)}); d = addDays(d,7);
+  }
+  return {start: out, rows, end: addDays(d,-1)};
+}
+function currentWeek(sch){
+  const today = new Date(); today.setHours(0,0,0,0);
+  if(today < sch.start[1]) return 0;
+  let cur = 0;
+  for(const w of C.weeks){ if(today >= sch.start[w.n]) cur = w.n; }
+  if(today > sch.end) return C.weeks.length + 1;
+  return cur;
+}
+
+/* ---------- progress ---------- */
+function keysOf(w){
+  const k = w.tasks.map((_,i)=>`w${w.n}-t${i}`);
+  C.recurring.forEach((_,i)=>k.push(`w${w.n}-r${i}`));
+  k.push(`w${w.n}-v`);
+  return k;
+}
+function pct(keys){ if(!keys.length) return 0; return Math.round(keys.filter(k=>S.done[k]).length/keys.length*100); }
+function weekPct(w){ return pct(keysOf(w)); }
+function allKeys(){ return C.weeks.flatMap(keysOf); }
+function phaseOf(id){ return C.phases.find(p=>p.id===id); }
+function weekByN(n){ return C.weeks.find(w=>w.n===n); }
+function updatesFor(n){ return U.filter(u=>(u.affectedWeeks||[]).includes(n)); }
+function unseen(){ return U.filter(u=>!S.seen[u.id]).length; }
+
+/* ---------- helpers ---------- */
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+async function copy(text, msg){ try{ await navigator.clipboard.writeText(text); toast(msg||'복사했습니다'); }catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast(msg||'복사했습니다');}catch(_){toast('복사 실패');} ta.remove(); } }
+function bar(p, color){ return `<div class="bar"><i style="width:${p}%;${color?'background:'+color:''}"></i></div>`; }
+function lvBadge(l){ const L=C.levels[l]; return `<span class="badge lv">Lv${l} ${esc(L.name)}</span>`; }
+function kindBadge(w){ return w.kind==='apply'?'<span class="badge apply">실전 적용</span>':w.kind==='capstone'?'<span class="badge cap">졸업 프로젝트</span>':''; }
+function aiBadge(w){ return w.aiSensitive?'<span class="badge ai" title="AI 도구 사용법에 크게 의존하는 주차. AI 업데이트의 영향을 먼저 받습니다.">AI 민감</span>':''; }
+function taskList(w, onlyOpen){
+  const items = [];
+  w.tasks.forEach((t,i)=>items.push({k:`w${w.n}-t${i}`, t}));
+  C.recurring.forEach((t,i)=>items.push({k:`w${w.n}-r${i}`, t}));
+  return `<ul class="tasks">${items.filter(x=>!onlyOpen||!S.done[x.k]).map(({k,t})=>`
+    <li class="${S.done[k]?'done':''}"><input type="checkbox" id="${k}" data-k="${k}" ${S.done[k]?'checked':''}>
+    <label for="${k}">${esc(t.text)}${t.tip?`<span class="tip">💡 ${esc(t.tip)}</span>`:''}</label><span class="h">${t.hours}h</span></li>`).join('')}</ul>`;
+}
+function hours(w){ return (w.tasks.reduce((a,t)=>a+t.hours,0) + C.recurring.reduce((a,t)=>a+t.hours,0)); }
+
+/* ---------- views ---------- */
+function viewHome(){
+  const sch = schedule(), cur = currentWeek(sch), total = allKeys();
+  const overall = pct(total);
+  const curW = cur>=1 && cur<=C.weeks.length ? weekByN(cur) : null;
+  const behind = C.weeks.filter(w=>w.n < (curW?cur:(cur>C.weeks.length?cur:0)) && weekPct(w) < 100);
+  const doneWeeks = C.weeks.filter(w=>weekPct(w)===100).length;
+  let html = `<h1>${esc(C.title)}</h1><p class="muted" style="margin:0 0 20px">${esc(C.subtitle)}</p>`;
+  html += `<div class="grid g4">
+    <div class="card stat"><div class="v">${overall}%</div><div class="l">전체 진도</div><div style="margin-top:8px">${bar(overall)}</div></div>
+    <div class="card stat"><div class="v">${cur===0?'시작 전':cur>C.weeks.length?'완주':cur+'주차'}</div><div class="l">${cur===0?fmt(sch.start[1])+' 시작':'현재 일정 / 총 '+C.weeks.length+'주'}</div></div>
+    <div class="card stat"><div class="v">${doneWeeks}</div><div class="l">완료한 주차</div></div>
+    <div class="card stat"><div class="v" style="color:${behind.length?'var(--warn)':'inherit'}">${behind.length}</div><div class="l">밀린 주차</div></div>
+  </div>`;
+  const nu = unseen();
+  if(nu) html += `<div class="callout ai section">🔔 새 AI 업데이트가 <b>${nu}건</b> 있습니다. 배운 내용 중 바뀐 부분을 확인하세요. <a href="#/updates">보러 가기 →</a></div>`;
+
+  const w = curW || (cur===0 ? weekByN(1) : null);
+  if(w){
+    const p = phaseOf(w.phase), L = C.levels[w.level];
+    html += `<div class="card section" style="border-top:4px solid ${p.color}">
+      <div class="spread"><div><div class="small muted">${cur===0?'첫 주 미리보기':'이번 주 숙제'} · ${fmt(sch.start[w.n])} ~ ${fmt(addDays(sch.start[w.n],6))} · ${esc(p.name)}</div>
+      <h2 style="margin:4px 0 6px">${w.n}주차. ${esc(w.title)}</h2></div>
+      <div class="row">${lvBadge(w.level)}${aiBadge(w)}${kindBadge(w)}<span class="badge">약 ${hours(w)}시간</span></div></div>
+      <p class="muted" style="margin:0 0 10px">${esc(w.goal)}</p>
+      ${taskList(w)}
+      <div class="spread" style="margin-top:12px"><div style="flex:1;max-width:320px">${bar(weekPct(w), p.color)}</div>
+      <a class="btn primary" href="#/week/${w.n}">주차 상세 · 개념 · 프롬프트 →</a></div></div>`;
+  } else if(cur>C.weeks.length){
+    html += `<div class="callout ok section">🎓 일정상 과정이 끝났습니다. 밀린 주차가 있다면 마무리하고, AI 업데이트 탭을 매달 확인하세요.</div>`;
+  }
+  if(behind.length){
+    html += `<div class="card section"><h2>밀린 숙제</h2><p class="small muted" style="margin-top:-6px">다음 '실전 적용 주간'에 몰아서 정리해도 됩니다. 속도보다 이해가 중요합니다.</p>
+    ${behind.map(b=>`<div class="spread" style="padding:8px 0;border-bottom:1px solid #f1f2f4"><a href="#/week/${b.n}">${b.n}주차. ${esc(b.title)}</a><div style="width:160px">${bar(weekPct(b),'var(--warn)')}</div></div>`).join('')}</div>`;
+  }
+  html += `<div class="card section"><h2>단계별 진도</h2><div class="grid" style="gap:10px">${C.phases.map(p=>{
+      const ws = C.weeks.filter(w=>w.phase===p.id); const pp = pct(ws.flatMap(keysOf));
+      return `<div class="spread"><div style="width:240px"><span class="badge" style="background:${p.color}22;color:${p.color}">${p.id}</span> ${esc(p.name)}</div><div style="flex:1">${bar(pp,p.color)}</div><div class="small muted" style="width:90px;text-align:right">${pp}% · ${ws.length}주</div></div>`;}).join('')}</div></div>`;
+  return html;
+}
+
+function viewSchedule(){
+  const sch = schedule(), cur = currentWeek(sch);
+  let html = `<div class="spread"><div><h1>전체 일정</h1><p class="muted" style="margin:0">${fmt(sch.start[1])} 시작 · ${sch.end.getFullYear()}년 ${fmt(sch.end)} 종료 예정 · 총 ${C.weeks.length}주 + 휴식 ${sch.rows.filter(r=>r.type==='break').length}주</p></div>
+  <a class="btn" href="#/settings">시작일·휴식 주 변경</a></div>`;
+  html += `<div class="section"><h3>자립 단계: 주차가 진행될수록 AI 지원이 줄어듭니다</h3><div class="levels">${[1,2,3,4].map(l=>`<div class="lvl ${curW(cur)&&curW(cur).level==l?'on':''}"><b>Lv${l} ${esc(C.levels[l].name)}</b>${esc(C.levels[l].desc)}</div>`).join('')}</div></div>`;
+  let lastPhase = null; let tbl = '';
+  const flush = () => { if(tbl){ html += `<table class="sched">${tbl}</table>`; tbl=''; } };
+  for(const r of sch.rows){
+    if(r.type==='break'){ tbl += `<tr class="break"><td class="n">휴식</td><td class="d">${fmt(r.start)} ~ ${fmt(addDays(r.start,6))}</td><td colspan="3">휴식 주 (뗏·휴가 등). 밀린 숙제가 있으면 가볍게 정리하세요.</td></tr>`; continue; }
+    const w = r.w;
+    if(w.phase !== lastPhase){ flush(); const p = phaseOf(w.phase);
+      html += `<div class="phase-head"><div class="sw" style="background:${p.color}"></div><div><h2 style="margin:0">${esc(p.name)}</h2><div class="small muted">${esc(p.goal)}</div></div></div>`;
+      lastPhase = w.phase; }
+    const p = phaseOf(w.phase), wp = weekPct(w);
+    tbl += `<tr class="week ${w.n===cur?'now':''}" data-go="${w.n}"><td class="n">${w.n}주</td><td class="d">${fmt(r.start)} ~ ${fmt(addDays(r.start,6))}</td>
+      <td><b>${esc(w.title)}</b> ${w.n===cur?'<span class="badge warn">이번 주</span>':''}<div class="row" style="margin-top:3px">${lvBadge(w.level)}${aiBadge(w)}${kindBadge(w)}${updatesFor(w.n).length?`<span class="badge ai">업데이트 ${updatesFor(w.n).length}</span>`:''}</div></td>
+      <td class="p">${bar(wp,p.color)}<div class="small muted" style="text-align:right">${wp}%</div></td></tr>`;
+  }
+  flush();
+  return html;
+}
+function curW(cur){ return cur>=1&&cur<=C.weeks.length?weekByN(cur):null; }
+
+function viewWeek(n){
+  const w = weekByN(n); if(!w) return '<p>주차를 찾을 수 없습니다.</p>';
+  const sch = schedule(), p = phaseOf(w.phase), L = C.levels[w.level];
+  const ups = updatesFor(n);
+  let promptHtml = '';
+  if(L.prompt==='full') promptHtml = `<p class="small muted">이 프롬프트를 그대로 써 보고, 결과를 반드시 검증하세요. [ ] 부분만 채우면 됩니다.</p><pre class="prompt">${esc(w.prompt)}</pre><div class="row" style="margin-top:8px"><button class="btn" data-copy="prompt">프롬프트 복사</button></div>`;
+  else if(L.prompt==='edit') promptHtml = `<div class="callout warn small">Lv2 고쳐쓰기: 그대로 쓰지 마세요. 내 데이터 이름, 기준 날짜, 원하는 출력 형식, 검증 방법을 넣어서 고쳐 쓴 뒤 사용하세요.</div><pre class="prompt">${esc(w.prompt)}</pre><div class="row" style="margin-top:8px"><button class="btn" data-copy="prompt">프롬프트 복사</button></div>`;
+  else if(L.prompt==='hidden') promptHtml = `<div class="callout warn small">Lv3 명세 직접: 먼저 <a href="#/tools">명세 템플릿</a>으로 직접 써 보세요. 30분 이상 막혔을 때만 힌트를 여세요.</div><details style="margin-top:10px"><summary class="btn" style="list-style:none">힌트 프롬프트 보기 (막혔을 때만)</summary><pre class="prompt">${esc(w.prompt)}</pre></details>`;
+  else promptHtml = `<div class="callout ok small">Lv4 혼자 설계: 제공되는 프롬프트가 없습니다. 지금까지 쌓은 프롬프트 라이브러리와 명세 템플릿, CLAUDE.md를 활용해 스스로 설계하세요.</div>`;
+
+  return `<div class="row small" style="margin-bottom:10px"><a href="#/schedule">← 전체 일정</a></div>
+  <div class="card" style="border-top:4px solid ${p.color}">
+    <div class="small muted">${esc(p.name)} · ${fmt(sch.start[n])} ~ ${fmt(addDays(sch.start[n],6))} · 약 ${hours(w)}시간</div>
+    <h1 style="margin:4px 0 8px">${w.n}주차. ${esc(w.title)}</h1>
+    <div class="row">${lvBadge(w.level)}${aiBadge(w)}${kindBadge(w)}<span class="badge">내용 점검 ${esc(w.reviewed)}</span></div>
+    <p style="margin:12px 0 0;font-size:16px">${esc(w.goal)}</p>
+  </div>
+  ${ups.length?`<div class="callout ai section">🔔 이 주차와 관련된 AI 업데이트 ${ups.length}건: ${ups.map(u=>`<a href="#/updates" >${esc(u.title)}</a>`).join(', ')}. 배운 방식이 바뀌었을 수 있으니 확인하세요.</div>`:''}
+  <div class="grid g2 section">
+    <div class="card"><h2>핵심 개념</h2><ul class="concepts">${w.concepts.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
+    <div class="card"><h2>이번 주 결과물</h2><dl class="kv"><dt>산출물</dt><dd>${esc(w.deliverable)}</dd><dt>검증 질문</dt><dd>${esc(w.check)}</dd></dl>
+      <ul class="tasks" style="margin-top:10px"><li class="${S.done['w'+n+'-v']?'done':''}"><input type="checkbox" id="w${n}-v" data-k="w${n}-v" ${S.done['w'+n+'-v']?'checked':''}><label for="w${n}-v"><b>검증 통과</b>: 위 검증 질문에 '예'라고 답할 수 있다</label></li></ul></div>
+  </div>
+  <div class="card section"><div class="spread"><h2 style="margin:0">숙제</h2><div class="row"><span class="small muted">${weekPct(w)}% 완료</span><button class="btn" data-issue="${n}">GitHub 이슈용 복사</button></div></div>${taskList(w)}</div>
+  <div class="card section"><h2>AI 프롬프트 <span class="small muted" style="font-weight:400">· Lv${w.level} ${esc(L.name)}</span></h2>${promptHtml}</div>
+  <div class="card section"><h2>학습 일지</h2><p class="small muted" style="margin-top:-6px">배운 것 / 막힌 것 / 잘 먹힌 프롬프트 / 실무 적용 사례. 자동 저장됩니다.</p>
+    <textarea data-note="w${n}" placeholder="예) 조인 후 행 수가 늘어남 → 고객 마스터에 중복 코드 3개 발견. '조인 전후 행 수 비교' 요청을 프롬프트 라이브러리에 추가.">${esc(S.notes['w'+n]||'')}</textarea></div>
+  <div class="spread section">${n>1?`<a class="btn" href="#/week/${n-1}">← ${n-1}주차</a>`:'<span></span>'}${n<C.weeks.length?`<a class="btn" href="#/week/${n+1}">${n+1}주차 →</a>`:''}</div>`;
+}
+
+function viewUpdates(){
+  let html = `<h1>AI 업데이트</h1><p class="muted" style="margin:0 0 16px">AI 도구가 발전하면서 이 과정의 배운 내용 중 바뀌거나 더 좋아진 부분을 알려주고 가르쳐 줍니다. 매달 자동 점검이 제안하고, 검토 후 승인한 것만 여기에 나타납니다.</p>`;
+  if(!U.length) return html + '<div class="card">아직 업데이트가 없습니다.</div>';
+  const typeName = {"new-feature":"새 기능","changed":"사용법 변경","deprecated":"권장 안 함","guide":"안내"};
+  html += U.map(u=>{
+    const read = !!S.seen[u.id];
+    const pk = (u.practice||[]).map((_,i)=>`u-${u.id}-${i}`);
+    return `<div class="card upd section ${read?'read':''}">
+      <div class="spread"><div class="row"><span class="badge ai">${esc(typeName[u.type]||u.type)}</span>${u.importance==='high'?'<span class="badge high">중요</span>':''}<span class="small muted">${esc(u.date)}</span></div>
+      ${read?'<span class="small muted">확인함</span>':`<button class="btn" data-seen="${esc(u.id)}">확인함으로 표시</button>`}</div>
+      <h2 style="margin:8px 0 6px">${esc(u.title)}</h2>
+      <p style="margin:0 0 8px">${esc(u.summary)}</p>
+      <dl class="kv"><dt>왜 중요한가</dt><dd>${esc(u.whyItMatters)}</dd>
+      ${(u.affectedWeeks||[]).length?`<dt>영향 주차</dt><dd>${u.affectedWeeks.map(n=>{const w=weekByN(n);return w?`<a href="#/week/${n}">${n}주차 ${esc(w.title)}</a>`:''}).join(' · ')}</dd>`:''}
+      <dt>배울 내용</dt><dd>${esc(u.lesson)}</dd></dl>
+      ${pk.length?`<h3 style="margin-top:12px">연습 과제</h3><ul class="tasks">${u.practice.map((t,i)=>`<li class="${S.done[pk[i]]?'done':''}"><input type="checkbox" id="${pk[i]}" data-k="${pk[i]}" ${S.done[pk[i]]?'checked':''}><label for="${pk[i]}">${esc(t)}</label></li>`).join('')}</ul>`:''}
+      ${(u.sources||[]).length?`<div class="small muted" style="margin-top:8px">출처: ${u.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(' · ')}</div>`:''}
+    </div>`;}).join('');
+  return html;
+}
+
+function viewTools(){
+  return `<h1>학습 도구</h1><p class="muted" style="margin:0 0 16px">매주 반복해서 쓰는 방법과 템플릿입니다.</p>
+  <div class="grid g2">
+    <div class="card"><h2>AI 페어 학습 루프</h2><p class="small muted" style="margin-top:-6px">모든 숙제는 이 7단계로 합니다. 4번과 5번을 건너뛰면 도구만 남고 실력은 남지 않습니다.</p>
+      <ol class="loop">${C.loop.map(([a,b])=>`<li><div><b>${esc(a)}</b><div class="small muted">${esc(b)}</div></div></li>`).join('')}</ol></div>
+    <div class="card"><h2>명세 템플릿</h2><p class="small muted" style="margin-top:-6px">Lv3부터는 프롬프트 대신 이 템플릿을 직접 채워 AI에게 줍니다.</p>
+      <pre class="prompt">${esc(C.specTemplate)}</pre><div class="row" style="margin-top:8px"><button class="btn" data-copy="spec">템플릿 복사</button></div></div>
+  </div>
+  <div class="card section"><h2>자립 단계</h2><div class="levels">${[1,2,3,4].map(l=>`<div class="lvl"><b>Lv${l} ${esc(C.levels[l].name)}</b>${esc(C.levels[l].desc)}</div>`).join('')}</div></div>
+  <div class="card section"><h2>단계별 자가진단</h2><p class="small muted" style="margin-top:-6px">각 단계가 끝나는 '실전 적용 주간'에 스스로 점검합니다.</p>
+    <div class="grid g2">${C.phases.map(p=>`<div><b style="color:${p.color}">${esc(p.name)}</b><div class="small">${esc(p.goal)}</div></div>`).join('')}</div></div>
+  <div class="card section"><h2>내 학습 일지 모아보기</h2>${C.weeks.filter(w=>S.notes['w'+w.n]).map(w=>`<div style="padding:10px 0;border-bottom:1px solid #f1f2f4"><a href="#/week/${w.n}"><b>${w.n}주차. ${esc(w.title)}</b></a><div class="small" style="white-space:pre-wrap">${esc(S.notes['w'+w.n])}</div></div>`).join('') || '<p class="muted small">아직 작성한 일지가 없습니다.</p>'}
+    <div class="row" style="margin-top:10px"><button class="btn" id="exportNotes">일지 전체를 마크다운으로 복사</button></div></div>`;
+}
+
+function viewSettings(){
+  return `<h1>설정·백업</h1>
+  <div class="grid g2 section">
+    <div class="card"><h2>일정</h2>
+      <label class="small muted">시작일 (월요일로 맞춰집니다)</label><input type="date" id="setStart" value="${esc(S.settings.start)}">
+      <label class="small muted" style="display:block;margin-top:12px">휴식 주 (해당 주의 아무 날짜, 쉼표로 구분)</label>
+      <input type="text" id="setBreaks" value="${esc(S.settings.breaks.join(', '))}" placeholder="2027-02-08, 2027-04-30">
+      <p class="small muted">기본값: 2027년 뗏(Tết) 주간. 출장·휴가 주를 추가하면 이후 일정이 자동으로 밀립니다.</p>
+      <button class="btn primary" id="saveSettings">저장</button></div>
+    <div class="card"><h2>진도 백업과 기기 간 동기화</h2>
+      <p class="small">진도는 이 브라우저에 저장됩니다. 다른 PC나 휴대폰에서 이어서 하려면 내보낸 파일을 <b>progress.json</b> 이름으로 GitHub 저장소에 올리세요. 기록이 없는 브라우저는 그 파일을 자동으로 불러옵니다.</p>
+      <div class="row"><button class="btn primary" id="exportBtn">진도 내보내기 (progress.json)</button>
+      <label class="btn">진도 가져오기<input type="file" id="importFile" accept=".json" hidden></label></div>
+      <p class="small muted" style="margin-top:12px">마지막 저장: ${S.updatedAt?new Date(S.updatedAt).toLocaleString('ko-KR'):'없음'}</p>
+      <button class="btn" id="resetBtn" style="margin-top:4px;color:#b91c1c">이 브라우저의 진도 초기화</button></div>
+  </div>
+  <div class="card section"><h2>과정 정보</h2><dl class="kv"><dt>커리큘럼 버전</dt><dd>${esc(C.version)}</dd><dt>총 주차</dt><dd>${C.weeks.length}주 · 숙제 ${C.weeks.reduce((a,w)=>a+w.tasks.length,0)}개</dd><dt>AI 민감 주차</dt><dd>${C.weeks.filter(w=>w.aiSensitive).map(w=>w.n).join(', ')}</dd></dl></div>`;
+}
+
+/* ---------- router ---------- */
+function route(){
+  const h = location.hash.replace(/^#\/?/,'') || 'home';
+  const [page, arg] = h.split('/');
+  const app = document.getElementById('app');
+  const views = {home:viewHome, schedule:viewSchedule, week:()=>viewWeek(Number(arg)), updates:viewUpdates, tools:viewTools, settings:viewSettings};
+  app.innerHTML = (views[page]||viewHome)();
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on', a.dataset.t===(page==='week'?'schedule':page)));
+  const nu = unseen(); document.getElementById('updDot').innerHTML = nu?`<span class="dot">${nu}</span>`:'';
+  if(!route._keepScroll) window.scrollTo(0,0); route._keepScroll=false;
+}
+function rerender(){ route._keepScroll = true; const y = window.scrollY; route(); window.scrollTo(0,y); }
+
+document.addEventListener('change', e=>{
+  const k = e.target.dataset && e.target.dataset.k;
+  if(k){ if(e.target.checked) S.done[k]=true; else delete S.done[k]; save(); rerender(); }
+  if(e.target.id==='importFile' && e.target.files[0]){
+    const r = new FileReader(); r.onload = ()=>{ try{ S = normalize(JSON.parse(r.result)); save(); route(); toast('진도를 가져왔습니다'); }catch(err){ toast('파일을 읽을 수 없습니다'); } }; r.readAsText(e.target.files[0]);
+  }
+});
+document.addEventListener('input', e=>{
+  const n = e.target.dataset && e.target.dataset.note;
+  if(n){ S.notes[n] = e.target.value; clearTimeout(e.target._t); e.target._t = setTimeout(save, 400); }
+});
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-go],[data-copy],[data-issue],[data-seen],#saveSettings,#exportBtn,#resetBtn,#exportNotes');
+  if(!t) return;
+  if(t.dataset.go){ location.hash = '#/week/'+t.dataset.go; return; }
+  if(t.dataset.copy==='prompt'){ const n=Number(location.hash.split('/')[2]); copy(weekByN(n).prompt,'프롬프트를 복사했습니다'); return; }
+  if(t.dataset.copy==='spec'){ copy(C.specTemplate,'명세 템플릿을 복사했습니다'); return; }
+  if(t.dataset.issue){ const w=weekByN(Number(t.dataset.issue)); const sch=schedule();
+    const md = `## 목표\n${w.goal}\n\n## 숙제\n${w.tasks.map(x=>`- [ ] ${x.text} (${x.hours}h)`).join('\n')}\n${C.recurring.map(x=>`- [ ] ${x.text}`).join('\n')}\n\n## 산출물\n${w.deliverable}\n\n## 검증\n- [ ] ${w.check}\n\n기간: ${iso(sch.start[w.n])} ~ ${iso(addDays(sch.start[w.n],6))}`;
+    copy(`${w.n}주차. ${w.title}\n\n`+md,'이슈 제목과 본문을 복사했습니다'); return; }
+  if(t.dataset.seen){ S.seen[t.dataset.seen]=true; save(); rerender(); return; }
+  if(t.id==='saveSettings'){
+    const st=document.getElementById('setStart').value; const br=document.getElementById('setBreaks').value.split(',').map(s=>s.trim()).filter(s=>/^\d{4}-\d{2}-\d{2}$/.test(s));
+    if(st) S.settings.start = toMonday(st); S.settings.breaks = br; save(); route(); toast('일정을 저장했습니다'); return; }
+  if(t.id==='exportBtn'){ const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='progress.json'; a.click(); URL.revokeObjectURL(a.href); return; }
+  if(t.id==='resetBtn'){ if(window.confirm && confirm('이 브라우저의 진도를 모두 지웁니다. 계속할까요?')){ try{localStorage.removeItem(KEY);}catch(e){} S=normalize({}); route(); } return; }
+  if(t.id==='exportNotes'){ const md=C.weeks.filter(w=>S.notes['w'+w.n]).map(w=>`## ${w.n}주차. ${w.title}\n\n${S.notes['w'+w.n]}`).join('\n\n'); copy(md||'(일지 없음)','일지를 복사했습니다'); return; }
+});
+
+document.getElementById('brand').innerHTML = `${esc(C.title)}<small>AI 기반 데이터 분석 · ${C.weeks.length}주 과정</small>`;
+window.addEventListener('hashchange', route);
+route(); tryRepoProgress();
+})();
+</script>
+</body>
+</html>
